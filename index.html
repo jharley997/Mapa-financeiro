@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Financeiro Completo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .resumo {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .box {
+      background-color: rgb(247, 244, 244);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 180px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .entradas {
+      border-top: 5px solid #4BC0C0;
+      color: #4BC0C0;
+    }
+
+    .saidas {
+      border-top: 5px solid #FF6384;
+      color: #FF6384;
+    }
+
+    .saldo {
+      border-top: 5px solid #FFA500;
+      color: #FFA500;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 200px;
+      text-align: center;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .card input {
+      width: 100%;
+      padding: 5px;
+      font-size: 1em;
+      text-align: center;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .entrada {
+      border-top: 5px solid #4BC0C0;
+    }
+
+    .saida {
+      border-top: 5px solid #FF6384;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mapa Financeiro Completo</h1>
+
+  <!-- Resumo -->
+  <div class="resumo">
+    <div class="box entradas" id="totalEntradas">Total Entradas: R$ 0,00</div>
+    <div class="box saidas" id="totalSaidas">Total Saídas: R$ 0,00</div>
+    <div class="box saldo" id="saldo">Saldo Restante: R$ 0,00</div>
+  </div>
+
+  <div class="container">
+    <!-- Entradas -->
+    <div class="card entrada">
+      <h3>Salário</h3>
+      <input type="number" id="salario" value="965" step="0.01">
+    </div>
+    <div class="card entrada">
+      <h3>Renda Extra</h3>
+      <input type="number" id="rendaExtra" value="800" step="0.01">
+    </div>
+
+    <!-- Saídas -->
+    <div class="card saida">
+      <h3>Aluguel (metade)</h3>
+      <input type="number" id="aluguel" value="250" step="0.01">
+    </div>
+    <div class="card saida">
+      <h3>Faculdade</h3>
+      <input type="number" id="faculdade" value="169" step="0.01">
+    </div>
+    <div class="card saida">
+      <h3>Dança</h3>
+      <input type="number" id="danca" value="150" step="0.01">
+    </div>
+    <div class="card saida">
+      <h3>Academia</h3>
+      <input type="number" id="academia" value="69.90" step="0.01">
+    </div>
+    <div class="card saida">
+      <h3>Cartão</h3>
+      <input type="number" id="cartao" value="574.65" step="0.01">
+    </div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('input');
+    const totalEntradasDisplay = document.getElementById('totalEntradas');
+    const totalSaidasDisplay = document.getElementById('totalSaidas');
+    const saldoDisplay = document.getElementById('saldo');
+
+    function atualizarSaldo() {
+      const salario = parseFloat(document.getElementById('salario').value) || 0;
+      const rendaExtra = parseFloat(document.getElementById('rendaExtra').value) || 0;
+      const aluguel = parseFloat(document.getElementById('aluguel').value) || 0;
+      const faculdade = parseFloat(document.getElementById('faculdade').value) || 0;
+      const danca = parseFloat(document.getElementById('danca').value) || 0;
+      const academia = parseFloat(document.getElementById('academia').value) || 0;
+      const cartao = parseFloat(document.getElementById('cartao').value) || 0;
+
+      const entradas = salario + rendaExtra;
+      const saidas = aluguel + faculdade + danca + academia + cartao;
+      const saldo = entradas - saidas;
+
+      totalEntradasDisplay.textContent = `Total Entradas: R$ ${entradas.toFixed(2)}`;
+totalSaidasDisplay.textContent = `Total Saídas: R$ ${saidas.toFixed(2)}`;
+saldoDisplay.textContent = `Saldo Restante: R$ ${saldo.toFixed(2)}`;
+    }
+
+    // Atualiza o saldo sempre que algum valor mudar
+    inputs.forEach(input => {
+      input.addEventListener('input', atualizarSaldo);
+    });
+
+    // Inicializa o saldo
+    atualizarSaldo();
+  </script>
+
+</body>
+</html>
